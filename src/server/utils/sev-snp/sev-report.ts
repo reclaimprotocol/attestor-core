@@ -10,9 +10,10 @@ import { readFileSync } from 'node:fs'
 
 import { AsnConvert } from '@peculiar/asn1-schema'
 import { Certificate } from '@peculiar/asn1-x509'
-import { X509Certificate as PeculiarCert } from '@peculiar/x509'
 
 import { Attestation, type Report } from '#src/proto/sevsnp.ts'
+// loads @peculiar/x509 with its required Reflect polyfill
+import { X509Certificate as PeculiarCert } from '#src/server/utils/peculiar-x509.ts'
 
 // assertKDSLeafFormat enforces the AMD KDS cert-format invariants on the
 // VLEK/VCEK leaf — the checks go-sev-guest's validateKDSCertificateProductNonspecific

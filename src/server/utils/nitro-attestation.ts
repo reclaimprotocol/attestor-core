@@ -5,9 +5,10 @@
 import { AsnParser } from '@peculiar/asn1-schema'
 import { SubjectPublicKeyInfo } from '@peculiar/asn1-x509'
 import { Crypto } from '@peculiar/webcrypto'
-import { X509Certificate, X509ChainBuilder } from '@peculiar/x509'
 
 import { verifyNitroSignature } from '#src/server/utils/nitro-signature.ts'
+// loads @peculiar/x509 with its required Reflect polyfill
+import { X509Certificate, X509ChainBuilder } from '#src/server/utils/peculiar-x509.ts'
 
 // Nitro-specific types
 export interface AttestationDocument {
