@@ -52,6 +52,14 @@ export const DEFAULT_AUTH_EXPIRY_S = 15 * 60 // 15m
 
 export const DEFAULT_RPC_TIMEOUT_MS = 90_000
 
+/**
+ * Max length of the websocket URL's query string, which carries
+ * the init messages when connecting to an attestor. Proxies & WAFs
+ * commonly reject longer query strings (e.g. the AWS WAF core rule
+ * set limits them to 2048 bytes), so we stay a bit under that.
+ */
+export const MAX_WS_INIT_QUERY_LENGTH = 2000
+
 export const TOPRF_DOMAIN_SEPARATOR = 'reclaim-toprf'
 
 export const MAX_CERT_SIZE_BYTES = 10 * 1024 * 1024 * 1024 // 10MB
