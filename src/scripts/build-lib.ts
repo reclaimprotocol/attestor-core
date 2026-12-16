@@ -1,7 +1,11 @@
 import * as esbuild from 'esbuild'
 
 await esbuild.build({
-	entryPoints: ['src/index.ts', 'src/external-rpc/index.ts'],
+	entryPoints: [
+		// The Node entry sets a default crypto backend, then re-exports index.ts
+		{ in: 'src/setup-node.ts', out: 'index' },
+		{ in: 'src/external-rpc/index.ts', out: 'external-rpc/index' },
+	],
 	outdir: 'lib',
 	format: 'esm',
 	platform: 'node',
