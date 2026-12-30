@@ -176,6 +176,13 @@ export function extractJSONValueIndexes(json: string, jsonPath: string): { start
 }
 
 /**
+ * jsonpath-plus returns pointers with escaped keys, see RFC 6901
+ */
+function escapeJSONPointer(key: string) {
+	return key.replace(/~/g, '~0').replace(/\//g, '~1')
+}
+
+/**
  * recursively go through AST tree and build a JSON path while it's not equal to the one we search for
  * @param o - esprima expression for root object
  * @param path - path that is being built
@@ -193,7 +200,7 @@ function traverse(
 			}
 
 			const localPath = p.key.type === Syntax.Literal
-				? path + '/' + p.key.value
+				? path + '/' + escapeJSONPointer(`${p.key.value}`)
 				: path
 
 			if(pointers.includes(localPath) && 'range' in p && Array.isArray(p.range)) {
