@@ -75,6 +75,16 @@ describe('HTTP Provider Utils tests', () => {
 		assert.ok(regexp.test(json.slice(val.start, val.end)))
 	})
 
+	it('should find JSON keys with special characters', () => {
+		const json = '{"content": {"application/json": 1, "~user": "test"}}'
+
+		const slash = extractJSONValueIndex(json, "$.content['application/json']")
+		assert.equal(json.slice(slash.start, slash.end), '"application/json": 1')
+
+		const tilde = extractJSONValueIndex(json, "$.content['~user']")
+		assert.equal(json.slice(tilde.start, tilde.end), '"~user": "test"')
+	})
+
 	it('should parse xpath', () => {
 		const elem
 			= extractHTMLElements(hackerNewsHtml, './html/head/title', true)

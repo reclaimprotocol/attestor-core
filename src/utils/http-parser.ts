@@ -107,9 +107,11 @@ export function makeHttpResponseParser() {
 							// https://stackoverflow.com/a/11376887
 						}
 					} else if(!res.complete) { // parse the header
-						const [key, value] = line.split(': ')
-						res.headers[key.toLowerCase()] = value
-						res.headerIndices[key.toLowerCase()] = {
+						// whitespace around the value is optional
+						const colonIdx = line.indexOf(':')
+						const key = line.slice(0, colonIdx).toLowerCase()
+						res.headers[key] = line.slice(colonIdx + 1).trim()
+						res.headerIndices[key] = {
 							fromIndex:currentByteIdx - line.length - HTTP_HEADER_LINE_END.length,
 							toIndex:currentByteIdx - HTTP_HEADER_LINE_END.length
 						}

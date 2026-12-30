@@ -46,6 +46,29 @@ for(const parseMode of MODES) {
 			assert.equal(res.body.length, 0)
 		})
 
+		it('should parse headers without a space after the colon', () => {
+			const res = parseHttpResponse(
+				strToUint8Array([
+					'HTTP/1.1 200 OK',
+					'Transfer-Encoding:chunked',
+					'X-Value:a: b',
+					'X-Empty:',
+					'',
+					'5',
+					'hello',
+					'0',
+					'',
+					'',
+				].join('\r\n')),
+				parseMode
+			)
+			assert.ok(res.complete)
+			assert.equal(res.headers['transfer-encoding'], 'chunked')
+			assert.equal(res.headers['x-value'], 'a: b')
+			assert.equal(res.headers['x-empty'], '')
+			assert.equal(uint8ArrayToStr(res.body), 'hello')
+		})
+
 		it('should read a set content-length', () => {
 			const buff = strToUint8Array(RES_BODY)
 			const res = parseHttpResponse(buff, parseMode)
